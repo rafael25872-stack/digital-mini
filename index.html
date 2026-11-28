@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Digital</title>
+  <meta name="theme-color" content="#0f1419">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Digital">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="status">
+      <span id="dot" class="dot" data-state="Aguardando"></span>
+      <strong id="stateLabel">Aguardando</strong>
+      <span id="stateDetail" class="muted"></span>
+    </div>
+    <div class="head-actions">
+      <button id="pauseBtn" class="small" type="button">Pausar</button>
+      <button id="stopBtn" class="small danger" type="button" aria-label="Parar tudo" title="Parar tudo">Parar</button>
+    </div>
+  </header>
+
+  <p id="notice" class="notice" hidden></p>
+
+  <nav id="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="chat" aria-selected="true">Conversa</button>
+    <button type="button" role="tab" data-tab="memory" aria-selected="false">Memória</button>
+    <button type="button" role="tab" data-tab="perms" aria-selected="false">Permissões</button>
+    <button type="button" role="tab" data-tab="about" aria-selected="false">Sobre</button>
+  </nav>
+
+  <main>
+    <section data-panel="chat">
+      <div id="log" aria-live="polite">
+        <p id="empty" class="muted center">Escreva ou toque no microfone.<br>Ex.: “abre o spotify” · “timer de 10 minutos” · “ajuda”</p>
+      </div>
+    </section>
+
+    <section data-panel="memory" hidden>
+      <h2>O que eu guardei</h2>
+      <ul id="factList" class="rows"></ul>
+      <h2>Rotinas e apelidos aprendidos</h2>
+      <ul id="learnedList" class="rows"></ul>
+      <h2>Histórico de ações</h2>
+      <ul id="actionList" class="rows small-text"></ul>
+      <h2>Backup</h2>
+      <div class="btn-row">
+        <button id="exportBtn" type="button">Exportar</button>
+        <label class="btn" for="importFile">Importar</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <button id="clearMsgs" type="button" class="danger">Apagar conversas</button>
+      </div>
+      <p class="muted small-text">O backup não inclui as conversas. Importar só soma conhecimentos: nunca altera suas permissões.</p>
+    </section>
+
+    <section data-panel="perms" hidden>
+      <h2>Permissões por risco</h2>
+      <p class="muted small-text">Ações destrutivas, financeiras, sensíveis ou que afetam outras pessoas sempre pedem confirmação.</p>
+      <div id="permList"></div>
+      <h2>Modo de iniciativa</h2>
+      <div id="modeList"></div>
+      <p class="muted small-text">Por enquanto o modo só é registrado: o Digital mini ainda não toma iniciativa.</p>
+      <h2>Voz</h2>
+      <label class="check"><input id="speakChk" type="checkbox"> Falar as respostas quando eu usar o microfone</label>
+    </section>
+
+    <section data-panel="about" hidden>
+      <h2>Digital mini <span id="ver" class="muted"></span></h2>
+      <h3>Funciona (testado no Node e num navegador de computador)</h3>
+      <ul>
+        <li>Interpretação de pedidos em português, memória local, permissões por risco e confirmação</li>
+        <li>Pesquisa na web, YouTube e Mapas; abrir apps conhecidos; ligação e rascunho de SMS/WhatsApp; rodar Atalhos</li>
+        <li>Timers; rotinas e apelidos aprendidos; backup exportável com checksum; funcionamento offline</li>
+      </ul>
+      <h3>Escrito, mas ainda não verificado num iPhone</h3>
+      <ul>
+        <li>Abrir cada app pelo esquema de URL (se o app não estiver instalado, o iOS não avisa)</li>
+        <li>Microfone (reconhecimento de fala do Safari) e fala das respostas</li>
+        <li>Compartilhar o backup pela folha de compartilhamento do iOS</li>
+      </ul>
+      <h3>Não é possível no iOS (limites da Apple)</h3>
+      <ul>
+        <li>Escuta contínua pela palavra “Digital”: só por toque no microfone</li>
+        <li>Substituir a Siri no botão lateral</li>
+        <li>Controlar música, volume, arquivos ou outros apps; abrir mais de um app por vez</li>
+        <li>Avisar com o app fechado: timers só tocam com o Digital aberto na tela</li>
+      </ul>
+      <h3>Planejado</h3>
+      <ul><li>Sincronizar com o Digital do computador · contatos · integração com Atalhos mais profunda</li></ul>
+      <h3>Privacidade</h3>
+      <ul>
+        <li>Seus dados ficam só neste aparelho. Nada é enviado a servidor do Digital.</li>
+        <li>O microfone usa o reconhecimento de fala do Safari: o áudio pode ser processado pela Apple.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div id="confirmBar" hidden>
+    <button id="noBtn" type="button" class="danger">Não</button>
+    <button id="yesBtn" type="button" class="primary">Sim</button>
+  </div>
+
+  <form id="compose" autocomplete="off">
+    <button id="micBtn" type="button" aria-label="Falar" title="Falar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+    </button>
+    <input id="input" type="text" enterkeyhint="send" placeholder="Digite um pedido" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button id="sendBtn" type="submit" class="primary">Enviar</button>
+  </form>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
